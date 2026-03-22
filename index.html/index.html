@@ -5,68 +5,182 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para mi niña especial 🌻</title>
     <style>
+        :root {
+            --flower-yellow: #ffeb3b;
+            --flower-orange: #fbc02d;
+            --stem-green: #4caf50;
+        }
+
         body {
-            background-color: #fdfd96; /* Amarillo pastel */
+            background: linear-gradient(135deg, #fdfd96 0%, #ffecb3 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
         }
 
-        .card {
-            background-color: #fff9c4; /* Color nota/post-it */
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
-            max-width: 400px;
-            text-align: center;
-            border: 2px dashed #fbc02d;
-            position: relative;
+        /* Contenedor de pétalos cayendo */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .card::before {
-            content: "📌";
+        .petal {
             position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 24px;
+            background-color: var(--flower-yellow);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Tarjeta Principal */
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 450px;
+            text-align: center;
+            border: 3px solid #fbc02d;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-out;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         h1 {
-            color: #fbc02d;
-            font-size: 24px;
-            margin-bottom: 20px;
+            color: #f9a825;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
         }
 
         p {
             color: #5d4037;
-            line-height: 1.6;
-            font-size: 18px;
+            line-height: 1.8;
+            font-size: 19px;
         }
 
-        .flower {
-            font-size: 50px;
-            margin: 20px 0;
+        /* Girasol CSS */
+        .sunflower {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 40px auto;
+            animation: sway 3s ease-in-out infinite;
         }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .center {
+            width: 40px;
+            height: 40px;
+            background: #5d4037;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            border: 2px solid #3e2723;
+        }
+
+        .petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotateFlower 10s linear infinite;
+        }
+
+        @keyframes rotateFlower {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .petal-css {
+            position: absolute;
+            background: var(--flower-yellow);
+            width: 15px;
+            height: 45px;
+            border-radius: 50%;
+            left: 52px;
+            top: 0;
+            transform-origin: center 60px;
+            box-shadow: inset 0 0 5px var(--flower-orange);
+        }
+
+        /* Generar pétalos en círculo */
+        .petal-css:nth-child(1) { transform: rotate(0deg); }
+        .petal-css:nth-child(2) { transform: rotate(30deg); }
+        .petal-css:nth-child(3) { transform: rotate(60deg); }
+        .petal-css:nth-child(4) { transform: rotate(90deg); }
+        .petal-css:nth-child(5) { transform: rotate(120deg); }
+        .petal-css:nth-child(6) { transform: rotate(150deg); }
+        .petal-css:nth-child(7) { transform: rotate(180deg); }
+        .petal-css:nth-child(8) { transform: rotate(210deg); }
+        .petal-css:nth-child(9) { transform: rotate(240deg); }
+        .petal-css:nth-child(10) { transform: rotate(270deg); }
+        .petal-css:nth-child(11) { transform: rotate(300deg); }
+        .petal-css:nth-child(12) { transform: rotate(330deg); }
 
         .footer {
-            margin-top: 20px;
+            margin-top: 25px;
             font-weight: bold;
             color: #f9a825;
+            font-style: italic;
         }
     </style>
 </head>
 <body>
 
+    <div class="petals-container" id="petals"></div>
+
     <div class="card">
         <h1>¡Feliz 21 de Marzo! 🌻</h1>
-        <div class="flower">🌻✨</div>
+        
+        <div class="sunflower">
+            <div class="center"></div>
+            <div class="petals">
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css) "></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+                <div class="petal-css"></div>
+            </div>
+        </div>
+
         <p>
             Aunque nuestra historia apenas lleva una semana, 
-            quería entregarte estas flores amarillas virtuales. 
+            quería entregarte estas flores amarillas. 
             Porque te mereces detalles lindos y porque quiero 
             que sepas que este tiempo a tu lado ha sido 
             el inicio de algo muy bonito.
@@ -74,5 +188,26 @@
         <p class="footer">¡Gracias por esta primera semana juntos!</p>
     </div>
 
+    <script>
+        function createPetal() {
+            const container = document.getElementById('petals');
+            const petal = document.createElement('div');
+            
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.className = 'petal';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            
+            container.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 5000);
+        }
+
+        setInterval(createPetal, 300);
+    </script>
 </body>
 </html>
