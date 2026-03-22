@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña especial 🌻</title>
+    <style>
+        body {
+            background-color: #fdfd96; /* Amarillo pastel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            background-color: #fff9c4; /* Color nota/post-it */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            text-align: center;
+            border: 2px dashed #fbc02d;
+            position: relative;
+        }
+
+        .card::before {
+            content: "📌";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+        }
+
+        h1 {
+            color: #fbc02d;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #5d4037;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        .flower {
+            font-size: 50px;
+            margin: 20px 0;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #f9a825;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>¡Feliz 21 de Marzo! 🌻</h1>
+        <div class="flower">🌻✨</div>
+        <p>
+            Aunque nuestra historia apenas lleva una semana, 
+            quería entregarte estas flores amarillas virtuales. 
+            Porque te mereces detalles lindos y porque quiero 
+            que sepas que este tiempo a tu lado ha sido 
+            el inicio de algo muy bonito.
+        </p>
+        <p class="footer">¡Gracias por esta primera semana juntos!</p>
+    </div>
+
+</body>
+</html>
